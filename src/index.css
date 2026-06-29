@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局基础样式 ===== */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Noto Sans SC', sans-serif;
+    color: #352F2A;
+    background: #F8F4EA;
+  }
+
+  body.pet-window-mode,
+  body.pet-window-mode #root {
+    background: transparent !important;
+  }
+
+  body.pet-window-mode {
+    overflow: hidden;
+  }
+
+  /* 触摸滚动优化 */
+  .touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(94, 140, 119, 0.34);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(94, 140, 119, 0.5);
+  }
+}
+
+/* ===== 动画工具类 ===== */
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-bounce-soft {
+    animation: bounce-soft 2s ease-in-out infinite;
+  }
+
+  .animate-pop {
+    animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+
+  /* 生病状态滤镜 */
+  .filter-sick {
+    filter: grayscale(0.6) brightness(0.8);
+    transition: filter 0.5s ease;
+  }
+
+  /* 庆祝光效 */
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .ceremony-confetti-piece {
+    animation-name: ceremony-confetti-fall;
+    animation-timing-function: cubic-bezier(0.17, 0.67, 0.33, 1);
+    animation-fill-mode: both;
+    animation-iteration-count: 2;
+  }
+}
+
+/* ===== 组件基础样式 ===== */
+@layer components {
+  .app-stage {
+    background:
+      linear-gradient(135deg, rgba(255, 253, 247, 0.96) 0%, rgba(248, 244, 234, 0.96) 42%, rgba(222, 244, 238, 0.88) 100%);
+  }
+
+  .top-command-bar {
+    @apply border-b border-pet-line/80 bg-pet-paper/90 shadow-card backdrop-blur-md;
+  }
+
+  .workspace-panel {
+    @apply min-h-0 border border-pet-line/80 bg-pet-paper/80 shadow-card backdrop-blur-sm;
+    border-radius: 8px;
+  }
+
+  .toolbar-chip {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-pet-line/80 bg-white/80 px-4 py-2 text-sm font-semibold text-pet-ink transition-all duration-200;
+    border-radius: 9999px;
+  }
+
+  .toolbar-chip:active {
+    transform: scale(0.96);
+  }
+
+  /* 触控卡片 */
+  .touch-card {
+    @apply border border-pet-line/80 bg-white shadow-card transition-all duration-200;
+    border-radius: 8px;
+    min-height: 64px;
+    min-width: 64px;
+  }
+
+  .touch-card:active {
+    @apply shadow-soft scale-[0.97];
+  }
+
+  /* 触控按钮 */
+  .touch-btn {
+    @apply rounded-full font-medium transition-all duration-200;
+    min-height: 48px;
+    min-width: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+  }
+
+  .touch-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* 学生头像 */
+  .student-avatar {
+    @apply rounded-full flex items-center justify-center font-bold text-white transition-all duration-200;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+    font-size: 1.1rem;
+  }
+
+  /* 积分飘出动画容器 */
+  .score-popup {
+    animation: score-float-up 1.2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  .birthday-danmaku {
+    left: 100%;
+    animation-name: danmaku-fly;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  .announcement-marquee {
+    display: inline-block;
+    min-width: 100%;
+    animation-name: announcement-scroll;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes score-float-up {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-30px) scale(1.2);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-60px) scale(0.8);
+    }
+  }
+
+  @keyframes danmaku-fly {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(-100vw - 100% - 120px));
+      opacity: 0;
+    }
+  }
+
+  @keyframes announcement-scroll {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes ceremony-confetti-fall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -40px, 0) rotate(0deg);
+    }
+    12% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, 0), 250px, 0) rotate(var(--spin, 360deg));
+    }
+  }
+}

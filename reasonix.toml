@@ -1,0 +1,2 @@
+[permissions]
+allow = ["Edit", "Bash(del \"新建:*)"]
